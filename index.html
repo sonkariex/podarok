@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>дело № 02.05</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 34px 16px 90px;
+      background:
+        radial-gradient(circle at 20% 10%, #1a1a1a 0%, #000000 55%),
+        #000000;
+      color: #ffffff;
+      font-family: "Courier New", "Courier", monospace;
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.035) 0 1px,
+          transparent 1px 4px
+        );
+      mix-blend-mode: overlay;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -30%;
+      z-index: 2;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.11;
+      mix-blend-mode: overlay;
+      animation: grain 0.9s steps(4) infinite;
+    }
+
+    @keyframes grain {
+      0% {
+        transform: translate(0, 0);
+      }
+
+      25% {
+        transform: translate(-3%, 2%);
+      }
+
+      50% {
+        transform: translate(2%, -3%);
+      }
+
+      75% {
+        transform: translate(-2%, -2%);
+      }
+
+      100% {
+        transform: translate(3%, 1%);
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 3;
+    }
+
+    .file-label {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 7px 12px;
+      border: 1px solid #ffffff;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+    }
+
+    h1 {
+      margin: 10px 0 18px;
+      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
+      font-size: 44px;
+      line-height: 0.95;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 4px 4px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    h2 {
+      margin: 60px 0 8px;
+      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
+      font-size: 22px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .section-number {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 11px;
+      letter-spacing: 4px;
+      opacity: 0.65;
+    }
+
+    p {
+      max-width: 400px;
+      margin: 0 auto;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #e8e8e8;
+    }
+
+    .italic {
+      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .section {
+      opacity: 0;
+      transform: translateY(26px) rotate(-0.4deg);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0) rotate(0);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .archive-card {
+      position: relative;
+      max-width: 370px;
+      margin: 28px auto 0;
+      padding: 26px 20px 30px;
+      background:
+        linear-gradient(145deg, #0b0b0b, #000000);
+      border: 2px solid #ffffff;
+      box-shadow:
+        8px 8px 0 rgba(255, 255, 255, 0.08),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .archive-card::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      width: 110px;
+      height: 26px;
+      transform: translateX(-50%) rotate(-3deg);
+      background: rgba(255, 255, 255, 0.16);
+      border-left: 1px dashed rgba(255, 255, 255, 0.45);
+      border-right: 1px dashed rgba(255, 255, 255, 0.45);
+    }
+
+    .stamp {
+      position: absolute;
+      top: 14px;
+      right: 12px;
+      padding: 6px 9px;
+      border: 2px solid #ffffff;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transform: rotate(9deg);
+      opacity: 0.75;
+    }
+
+    .next-button,
+    .game-button {
+      position: relative;
+      display: inline-block;
+      margin-top: 26px;
+      padding: 17px 30px;
+      font-family: "Courier New", "Courier", monospace;
+      font-size: 15px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #000000;
+      background: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .next-button:hover,
+    .game-button:hover {
+      transform: translate(-2px, -2px) rotate(-1deg);
+      box-shadow: 8px 8px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .next-button:active,
+    .game-button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .next-button.ghost,
+    .game-button.ghost {
+      color: #ffffff;
+      background: #000000;
+      box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .photos {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .photo-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 3 / 4;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 2px solid #ffffff;
+      background: #000000;
+      box-shadow: 10px 10px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .photo-wrap:nth-child(1) {
+      transform: rotate(-1.5deg);
+    }
+
+    .photo-wrap:nth-child(2) {
+      transform: rotate(1deg);
+    }
+
+    .photo-wrap:nth-child(3) {
+      transform: rotate(-0.7deg);
+    }
+
+    .photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.08);
+      display: block;
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 3;
+      padding: 5px 8px;
+      background: #000000;
+      border: 1px solid #ffffff;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .scratch {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 0.6s ease;
+    }
+
+    .scratch.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      margin-top: 30px;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 330px;
+      height: 190px;
+      margin: 0 auto;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .card:nth-child(1) {
+      transform: rotate(-1.2deg);
+    }
+
+    .card:nth-child(2) {
+      transform: rotate(0.8deg);
+    }
+
+    .card:nth-child(3) {
+      transform: rotate(-0.5deg);
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s ease;
+      transform-style: preserve-3d;
+    }
+
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front,
+    .card-back {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 26px;
+      background: #000000;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 7px 7px 0 rgba(255, 255, 255, 0.09);
+      font-size: 15px;
+      line-height: 1.45;
+      backface-visibility: hidden;
+    }
+
+    .card-front {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
+      font-style: italic;
+    }
+
+    .radio-body {
+      max-width: 360px;
+      margin: 30px auto 0;
+      padding: 26px 18px 30px;
+      border: 2px solid #ffffff;
+      background: #000000;
+      box-shadow: 9px 9px 0 rgba(255, 255, 255, 0.08);
+      transform: rotate(-0.6deg);
+    }
+
+    .radio-screen {
+      position: relative;
+      padding: 24px 14px;
+      border: 2px solid #ffffff;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.05) 0 1px,
+          transparent 1px 3px
+        );
+      animation: radio-flicker 2.4s infinite;
+    }
+
+    .radio-frequency {
+      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
+      font-size: 44px;
+      letter-spacing: 5px;
+      animation: radio-shake 0.18s steps(2) infinite;
+    }
+
+    .radio-knob {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      margin: 32px auto 0;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      background:
+        repeating-conic-gradient(
+          #000000 0 8deg,
+          #111111 8deg 16deg
+        );
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .radio-knob:active {
+      cursor: grabbing;
+    }
+
+    .radio-knob-inner {
+      position: absolute;
+      inset: 20px;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      transition: transform 0.08s linear;
+    }
+
+    .radio-knob-marker {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      width: 3px;
+      height: 24px;
+      margin-left: -1.5px;
+      background: #ffffff;
+    }
+
+    .radio-scale {
+      max-width: 360px;
+      margin: 26px auto 0;
+      font-size: 10px;
+      letter-spacing: 3px;
+      display: flex;
+      justify-content: space-between;
+      opacity: 0.8;
+    }
+
+    .radio-story {
+      max-width: 360px;
+      margin: 24px auto 0;
+      padding: 20px;
+      border: 1px dashed #ffffff;
+      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.5;
+      text-align: left;
+      transform: rotate(0.5deg);
+    }
+
+    .game-counter {
+      margin-top: 22px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .game-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 26px;
+      align-items: start;
+    }
+
+    .game-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .game-button {
+      width: 100%;
+      padding: 16px 10px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: none;
+      line-height: 1.3;
+      color: #ffffff;
+      background: #000000;
+      border: 2px solid #ffffff;
+      box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .game-button.selected {
+      border-style: dashed;
+      border-width: 3px;
+      transform: rotate(-1deg);
+    }
+
+    .game-button.matched {
+      color: #000000;
+      background: #ffffff;
+      pointer-events: none;
+      transform: rotate(0);
+    }
+
+    .vinyl-stage {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      margin: 34px auto 0;
+    }
+
+    .vinyl-record {
+      position: relative;
+      width: 270px;
+      height: 270px;
+      margin: 0 auto;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          #000000 0 6px,
+          #161616 6px 7px
+        );
+      box-shadow:
+        0 0 0 6px #000000,
+        12px 12px 0 rgba(255, 255, 255, 0.08);
+      animation: vinyl-spin 6s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-record.playing {
+      animation-play-state: running;
+    }
+
+    .vinyl-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 92px;
+      height: 92px;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+
+    .vinyl-heart {
+      width: 32px;
+      height: 32px;
+      fill: #000000;
+      display: block;
+    }
+
+    .vinyl-needle {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 135px;
+      height: 195px;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .vinyl-needle-arm {
+      position: absolute;
+      top: 0;
+      right: 28px;
+      width: 7px;
+      height: 165px;
+      background: #ffffff;
+      transform-origin: top center;
+      transform: rotate(-28deg);
+      transition: transform 0.9s ease;
+    }
+
+    .vinyl-needle.playing .vinyl-needle-arm {
+      transform: rotate(12deg);
+    }
+
+    .vinyl-needle-head {
+      position: absolute;
+      bottom: 0;
+      left: -4px;
+      width: 15px;
+      height: 15px;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+
+    .vinyl-text {
+      max-width: 360px;
+      margin: 36px auto 0;
+      padding: 22px 18px;
+      border: 1px dashed #ffffff;
+      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.6;
+      color: #ffffff;
+      min-height: 140px;
+      transform: rotate(-0.4deg);
+    }
+
+    .vinyl-line {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .vinyl-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .final-card {
+      max-width: 380px;
+      margin: 30px auto 0;
+      padding: 34px 22px;
+      border: 2px solid #ffffff;
+      box-shadow: 10px 10px 0 rgba(255, 255, 255, 0.09);
+      transform: rotate(-0.8deg);
+    }
+
+    .telegram {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 18px 32px;
+      font-family: "Courier New", "Courier", monospace;
+      font-size: 15px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #000000;
+      background: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 6px 6px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .note {
+      margin-top: 18px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    @keyframes radio-flicker {
+      0%, 74%, 100% {
+        opacity: 1;
+      }
+
+      76% {
+        opacity: 0.35;
+      }
+
+      78% {
+        opacity: 0.9;
+      }
+
+      80% {
+        opacity: 0.15;
+      }
+
+      83% {
+        opacity: 1;
+      }
+
+      87% {
+        opacity: 0.55;
+      }
+
+      90% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes radio-shake {
+      0% {
+        transform: translate(0, 0);
+      }
+
+      25% {
+        transform: translate(-1px, 1px);
+      }
+
+      50% {
+        transform: translate(1px, -1px);
+      }
+
+      75% {
+        transform: translate(-1px, 0);
+      }
+
+      100% {
+        transform: translate(1px, 0);
+      }
+    }
+
+    @keyframes vinyl-spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="section visible start">
+      <div class="file-label">
+        личный архив · дело № 02.05
+      </div>
+
+      <h1>
+        притяжение
+      </h1>
+
+      <p class="italic">
+        иногда одна песня остаётся с тобой не потому, что она просто понравилась,
+        а потому, что с ней связаны моменты, которые невозможно повторить.
+      </p>
+
+      <button class="next-button" onclick="openPhotos()">
+        открыть дело
+      </button>
+    </section>
+
+    <section id="photos" class="section hidden">
+      <span class="section-number">01 / материалы</span>
+      <h2>смотри, что у меня есть</h2>
+
+      <div class="archive-card">
+        <div class="stamp">
+          не открывать
+        </div>
+
+        <div class="photos">
+          <div class="photo-wrap">
+            <img class="photo" src="photo1.jpg" alt="">
+            <div class="photo-caption">
+              экспонат 01
+            </div>
+            <canvas class="scratch"></canvas>
+          </div>
+
+          <div class="photo-wrap">
+            <img class="photo" src="photo2.jpg" alt="">
+            <div class="photo-caption">
+              экспонат 02
+            </div>
+            <canvas class="scratch"></canvas>
+          </div>
+
+          <div class="photo-wrap">
+            <img class="photo" src="photo3.jpg" alt="">
+            <div class="photo-caption">
+              экспонат 03
+            </div>
+            <canvas class="scratch"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <button class="next-button ghost" onclick="openCards()">
+        дальше
+      </button>
+    </section>
+
+    <section id="cards" class="section hidden">
+      <span class="section-number">02 / заметки</span>
+      <h2>маленькие подсказки</h2>
+
+      <div class="cards">
+        <div class="card" onclick="flipCard(this)">
+          <div class="card-inner">
+            <div class="card-front">
+              запись 01
+            </div>
+            <div class="card-back">
+              сначала песня не зацепила. потом всё изменилось.
+            </div>
+          </div>
+        </div>
+
+        <div class="card" onclick="flipCard(this)">
+          <div class="card-inner">
+            <div class="card-front">
+              запись 02
+            </div>
+            <div class="card-back">
+              на концерте эта песня стала чем-то личным.
+            </div>
+          </div>
+        </div>
+
+        <div class="card" onclick="flipCard(this)">
+          <div class="card-inner">
+            <div class="card-front">
+              запись 03
+            </div>
+            <div class="card-back">
+              иногда стоит просто довериться моменту.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="next-button" onclick="openRadio()">
+        дальше
+      </button>
+    </section>
+
+    <section id="radio" class="section hidden">
+      <span class="section-number">03 / частота</span>
+      <h2>настрой частоту</h2>
+
+      <div class="radio-body">
+        <div class="radio-screen">
+          <div class="radio-frequency" id="radioFrequency">
+            88.0
+          </div>
+        </div>
+
+        <div class="radio-knob" id="radioKnob">
+          <div class="radio-knob-inner" id="radioKnobInner">
+            <div class="radio-knob-marker"></div>
+          </div>
+        </div>
+
+        <div class="radio-scale">
+          <span>88</span>
+          <span>92</span>
+          <span>96</span>
+          <span>100</span>
+          <span>104</span>
+          <span>108</span>
+        </div>
+      </div>
+
+      <div id="radioStories">
+        <div class="radio-story hidden" id="story1">
+          сначала песня не зацепила. но потом она стала появляться снова и снова.
+        </div>
+
+        <div class="radio-story hidden" id="story2">
+          однажды она просто втянулась — и уже не отпускала.
+        </div>
+
+        <div class="radio-story hidden" id="story3">
+          на концерте вы плакали под неё вместе. этот момент останется с вами.
+        </div>
+      </div>
+
+      <button class="next-button hidden" id="radioNextButton" onclick="openGame()">
+        дальше
+      </button>
+    </section>
+
+    <section id="game" class="section hidden">
+      <span class="section-number">04 / фрагменты</span>
+      <h2>собери строки</h2>
+
+      <p>
+        нажми на начало фразы, затем на её продолжение.
+      </p>
+
+      <div class="game-counter" id="gameCounter">
+        восстановлено 0 из 6
+      </div>
+
+      <div class="game-board">
+        <div class="game-column">
+          <button class="game-button left" data-pair="1" onclick="chooseLeft(this)">
+            [СТРОКА 1 — НАЧАЛО]
+          </button>
+
+          <button class="game-button left" data-pair="2" onclick="chooseLeft(this)">
+            [СТРОКА 2 — НАЧАЛО]
+          </button>
+
+          <button class="game-button left" data-pair="3" onclick="chooseLeft(this)">
+            [СТРОКА 3 — НАЧАЛО]
+          </button>
+
+          <button class="game-button left" data-pair="4" onclick="chooseLeft(this)">
+            [СТРОКА 4 — НАЧАЛО]
+          </button>
+
+          <button class="game-button left" data-pair="5" onclick="chooseLeft(this)">
+            [СТРОКА 5 — НАЧАЛО]
+          </button>
+
+          <button class="game-button left" data-pair="6" onclick="chooseLeft(this)">
+            [СТРОКА 6 — НАЧАЛО]
+          </button>
+        </div>
+
+        <div class="game-column">
+          <button class="game-button right" data-pair="4" onclick="chooseRight(this)">
+            [СТРОКА 4 — ПРОДОЛЖЕНИЕ]
+          </button>
+
+          <button class="game-button right" data-pair="6" onclick="chooseRight(this)">
+            [СТРОКА 6 — ПРОДОЛЖЕНИЕ]
+          </button>
+
+          <button class="game-button right" data-pair="1" onclick="chooseRight(this)">
+            [СТРОКА 1 — ПРОДОЛЖЕНИЕ]
+          </button>
+
+          <button class="game-button right" data-pair="3" onclick="chooseRight(this)">
+            [СТРОКА 3 — ПРОДОЛЖЕНИЕ]
+          </button>
+
+          <button class="game-button right" data-pair="5" onclick="chooseRight(this)">
+            [СТРОКА 5 — ПРОДОЛЖЕНИЕ]
+          </button>
+
+          <button class="game-button right" data-pair="2" onclick="chooseRight(this)">
+            [СТРОКА 2 — ПРОДОЛЖЕНИЕ]
+          </button>
+        </div>
+      </div>
+
+      <button class="next-button hidden" id="vinylButton" onclick="openVinyl()">
+        дальше
+      </button>
+    </section>
+
+    <section id="vinyl" class="section hidden">
+      <span class="section-number">05 / звук</span>
+      <h2>поставь иглу</h2>
+
+      <div class="vinyl-stage">
+        <div class="vinyl-record" id="vinylRecord">
+          <div class="vinyl-center">
+            <svg class="vinyl-heart" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21s-7.5-4.7-9.6-9.1C.8 8.6 2.4 4.5 6.2 4.5c2.2 0 3.9 1.3 5.8 3.5 1.9-2.2 3.6-3.5 5.8-3.5 3.8 0 5.4 4.1 3.8 7.4C19.5 16.3 12 21 12 21z"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="vinyl-needle" id="vinylNeedle" onclick="playVinyl()">
+          <div class="vinyl-needle-arm">
+            <div class="vinyl-needle-head"></div>
+          </div>
+        </div>
+
+        <div class="vinyl-text" id="vinylText"></div>
+      </div>
+
+      <button class="next-button hidden" id="vinylNextButton" onclick="openFinal()">
+        открыть подарок
+      </button>
+    </section>
+
+    <section id="final" class="section hidden">
+      <span class="section-number">06 / вложение</span>
+      <h2>для тебя</h2>
+
+      <div class="final-card">
+        <div class="stamp">
+          открыть
+        </div>
+
+        <p class="italic">
+          кое-что уже ждёт тебя в telegram.
+        </p>
+
+        <a class="telegram" href="https://t.me/ТВОЙ_ТЕЛЕГРАМ">
+          открыть telegram
+        </a>
+
+        <p class="note">
+          сайт сделан специально для тебя
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function openPhotos() {
+      showSection("photos", initAllScratch);
+    }
+
+    function openCards() {
+      showSection("cards");
+    }
+
+    function openRadio() {
+      showSection("radio");
+    }
+
+    function openGame() {
+      showSection("game");
+    }
+
+    function openVinyl() {
+      showSection("vinyl");
+    }
+
+    function openFinal() {
+      document.getElementById("vinylNextButton").classList.add("hidden");
+      showSection("final");
+    }
+
+    function showSection(id, after) {
+      const section = document.getElementById(id);
+      section.classList.remove("hidden");
+
+      setTimeout(function () {
+        if (after) after();
+        section.classList.add("visible");
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 50);
+    }
+
+    const radioFrequencies = [92.4, 97.8, 103.6];
+    const radioFound = [false, false, false];
+    let radioValue = 88;
+
+    function updateRadio() {
+      document.getElementById("radioFrequency").textContent =
+        radioValue.toFixed(1);
+
+      let foundIndex = -1;
+
+      radioFrequencies.forEach(function (frequency, index) {
+        if (!radioFound[index] && Math.abs(radioValue - frequency) < 0.3) {
+          foundIndex = index;
+        }
+      });
+
+      if (foundIndex !== -1) {
+        radioFound[foundIndex] = true;
+
+        const story = document.getElementById("story" + (foundIndex + 1));
+        story.classList.remove("hidden");
+
+        const foundCount = radioFound.filter(function (item) {
+          return item;
+        }).length;
+
+        if (foundCount === 3) {
+          document.getElementById("radioNextButton").classList.remove("hidden");
+        }
+      }
+    }
+
+    function initRadioKnob() {
+      const knob = document.getElementById("radioKnob");
+      const inner = document.getElementById("radioKnobInner");
+
+      let active = false;
+      let lastAngle = 0;
+
+      function getAngle(event) {
+        const rect = knob.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        return Math.atan2(
+          event.clientY - centerY,
+          event.clientX - centerX
+        ) * 180 / Math.PI;
+      }
+
+      knob.addEventListener("pointerdown", function (event) {
+        active = true;
+        knob.setPointerCapture(event.pointerId);
+        lastAngle = getAngle(event);
+      });
+
+      knob.addEventListener("pointermove", function (event) {
+        if (!active) return;
+
+        const angle = getAngle(event);
+        let difference = angle - lastAngle;
+
+        if (difference > 180) difference -= 360;
+        if (difference < -180) difference += 360;
+
+        radioValue += difference * 0.028;
+
+        if (radioValue < 88) radioValue = 88;
+        if (radioValue > 108) radioValue = 108;
+
+        lastAngle = angle;
+
+        inner.style.transform = "rotate(" + ((radioValue - 88) * 18) + "deg)";
+        updateRadio();
+      });
+
+      function stop() {
+        active = false;
+      }
+
+      knob.addEventListener("pointerup", stop);
+      knob.addEventListener("pointercancel", stop);
+    }
+
+    const vinylPhrases = [
+      "сначала песня не зацепила.",
+      "потом она втянулась.",
+      "на концерте вы плакали вместе.",
+      "этот момент останется с тобой."
+    ];
+
+    let vinylStarted = false;
+
+    function playVinyl() {
+      if (vinylStarted) return;
+
+      vinylStarted = true;
+
+      const record = document.getElementById("vinylRecord");
+      const needle = document.getElementById("vinylNeedle");
+      const text = document.getElementById("vinylText");
+
+      record.classList.add("playing");
+      needle.classList.add("playing");
+
+      vinylPhrases.forEach(function (phrase, index) {
+        setTimeout(function () {
+          const line = document.createElement("div");
+          line.className = "vinyl-line";
+          line.textContent = phrase;
+
+          text.appendChild(line);
+
+          setTimeout(function () {
+            line.classList.add("visible");
+          }, 50);
+        }, index * 3200);
+      });
+
+      const finishTime = vinylPhrases.length * 3200 + 1200;
+
+      setTimeout(function () {
+        document.getElementById("vinylNextButton").classList.remove("hidden");
+      }, finishTime);
+    }
+
+    function drawNoise(canvas) {
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, w, h);
+
+      const colors = ["#ffffff", "#8a8a8a", "#4a4a4a", "#2a2a2a"];
+
+      for (let i = 0; i < (w * h) / 12; i++) {
+        ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+        ctx.globalAlpha = 0.3 + Math.random() * 0.6;
+        ctx.fillRect(Math.random() * w, Math.random() * h, 3, 3);
+      }
+
+      for (let i = 0; i < 22; i++) {
+        ctx.fillStyle = Math.random() < 0.5 ? "#ffffff" : "#4a4a4a";
+        ctx.globalAlpha = 0.15 + Math.random() * 0.35;
+        ctx.fillRect(0, Math.random() * h, w, 2 + Math.random() * 9);
+      }
+
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 18px 'Courier New', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("сотри помехи", w / 2, h / 2);
+    }
+
+    function initScratch(canvas) {
+      if (canvas.dataset.ready === "1") return;
+
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+
+      canvas.width = Math.round(rect.width);
+      canvas.height = Math.round(rect.height);
+      canvas.dataset.ready = "1";
+
+      drawNoise(canvas);
+
+      const ctx = canvas.getContext("2d");
+      let drawing = false;
+      let lastX = 0;
+      let lastY = 0;
+      let moves = 0;
+
+      function pos(e) {
+        const r = canvas.getBoundingClientRect();
+        return {
+          x: (e.clientX - r.left) * (canvas.width / r.width),
+          y: (e.clientY - r.top) * (canvas.height / r.height)
+        };
+      }
+
+      function erase(x, y) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 58;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        lastX = x;
+        lastY = y;
+      }
+
+      function checkProgress() {
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let cleared = 0;
+        let total = 0;
+
+        for (let i = 3; i < data.length; i += 4 * 40) {
+          total++;
+          if (data[i] < 20) cleared++;
+        }
+
+        if (cleared / total > 0.55) {
+          canvas.classList.add("done");
+        }
+      }
+
+      canvas.addEventListener("pointerdown", function (e) {
+        drawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        const p = pos(e);
+        lastX = p.x;
+        lastY = p.y;
+        erase(p.x, p.y);
+      });
+
+      canvas.addEventListener("pointermove", function (e) {
+        if (!drawing) return;
+        const p = pos(e);
+        erase(p.x, p.y);
+        moves++;
+        if (moves % 12 === 0) checkProgress();
+      });
+
+      function stop() {
+        drawing = false;
+        checkProgress();
+      }
+
+      canvas.addEventListener("pointerup", stop);
+      canvas.addEventListener("pointercancel", stop);
+    }
+
+    function initAllScratch() {
+      document.querySelectorAll(".scratch").forEach(initScratch);
+    }
+
+    let selectedLeft = null;
+    let matchedPairs = 0;
+
+    function flipCard(card) {
+      card.classList.toggle("flipped");
+    }
+
+    function chooseLeft(button) {
+      if (button.classList.contains("matched")) {
+        return;
+      }
+
+      document.querySelectorAll(".game-button.left").forEach(function (item) {
+        item.classList.remove("selected");
+      });
+
+      button.classList.add("selected");
+      selectedLeft = button;
+    }
+
+    function chooseRight(button) {
+      if (button.classList.contains("matched") || !selectedLeft) {
+        return;
+      }
+
+      const leftPair = selectedLeft.dataset.pair;
+      const rightPair = button.dataset.pair;
+
+      if (leftPair === rightPair) {
+        selectedLeft.classList.remove("selected");
+        selectedLeft.classList.add("matched");
+        button.classList.add("matched");
+
+        matchedPairs++;
+        document.getElementById("gameCounter").textContent =
+          "восстановлено " + matchedPairs + " из 6";
+
+        selectedLeft = null;
+
+        if (matchedPairs === 6) {
+          const vinylButton = document.getElementById("vinylButton");
+          vinylButton.classList.remove("hidden");
+
+          setTimeout(function () {
+            vinylButton.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 300);
+        }
+      } else {
+        selectedLeft.classList.remove("selected");
+        selectedLeft = null;
+      }
+    }
+
+    initRadioKnob();
+  </script>
+</body>
+</html>
